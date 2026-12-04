@@ -11,29 +11,31 @@ def main():
         ("The Silmarillion", "J.R.R. Tolkien", "9780618391110", True, added_on),
     )
 
-    print("Correct book information initialisation")
+    print("CORRECT INITIALISATION - expected: all five details stored as entered")
     books = []
     for details in valid_cases:
         book = Book(*details)
         books.append(book)
         actual = (book.title, book.author, book.isbn, book.available, book.date_added)
         result = "PASS" if actual == details else "FAIL"
-        print(f"{result}: {actual}")
+        print(f"[{result}] {book.title} | {book.author}")
+        print(f"       ISBN {book.isbn!r} | Available {book.available!r} | Date added {book.date_added}")
 
     invalid_cases = (
-        ("ISBN as an integer", ("The Hobbit", "J.R.R. Tolkien", 9780547928227, True, added_on)),
-        ("Availability as text", ("The Two Towers", "J.R.R. Tolkien", "9780547928203", "False", added_on)),
-        ("Date added as text", ("The Silmarillion", "J.R.R. Tolkien", "9780618391110", True, "not a date")),
+        ("isbn", "ISBN", ("The Hobbit", "J.R.R. Tolkien", 9780547928227, True, added_on)),
+        ("available", "Availability", ("The Two Towers", "J.R.R. Tolkien", "9780547928203", "False", added_on)),
+        ("date_added", "Date added", ("The Silmarillion", "J.R.R. Tolkien", "9780618391110", True, "not a date")),
     )
 
-    print("\nIncorrect book information initialisation")
-    for description, details in invalid_cases:
+    print("\nINCORRECT INITIALISATION - expected: invalid value rejected")
+    for field, label, details in invalid_cases:
         try:
-            Book(*details)
+            book = Book(*details)
         except (TypeError, ValueError) as error:
-            print(f"PASS: {description} rejected ({error})")
+            print(f"[PASS] {details[0]} | {label} rejected ({error})")
         else:
-            print(f"FAIL: {description} accepted")
+            value = getattr(book, field)
+            print(f"[FAIL] {details[0]} | {label} {value!r} accepted as {type(value).__name__}")
 
     hobbit, two_towers, silmarillion = books
     expected_isbns = ["9780547928203", "9780547928227", "9780618391110"]

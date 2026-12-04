@@ -1,8 +1,18 @@
+from datetime import date
+
+
 class Book:
     def __init__(self, title, author, isbn, available, date_added):
         self.setBookDetails(title, author, isbn, available, date_added)
 
     def setBookDetails(self, title, author, isbn, available, date_added):
+        if not isinstance(isbn, str):
+            raise TypeError("ISBN must be text.")
+        if not isinstance(available, bool):
+            raise TypeError("Availability must be True or False.")
+        if not isinstance(date_added, date):
+            raise TypeError("Date added must be a date.")
+
         self.title = title
         self.author = author
         self.isbn = isbn
